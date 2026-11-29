@@ -6,139 +6,221 @@
 <link rel="canonical" href="https://fastkarte.com/kamei/">
 <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:url" content="https://fastkarte.com/kamei/"><meta property="og:title" content="カルテの文章を、外に出さずに仮名加工（開発中）"><meta property="og:description" content="氏名・番地・電話・保険の番号を置き換え、自信のないものは人の確認へ。インターネットにつながない環境で動く、カルテの文章の仮名加工の道具。共同検証の相手を募集しています。"><meta property="og:site_name" content="ファストカルテ"><meta property="og:locale" content="ja_JP">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbfaf8;--paper:#fff;--ink:#1c2328;--sub:#4b565d;--mute:#6b757b;--line:rgba(28,35,40,.12);--main:#1f5470;--main2:#163f55;--soft:#eef3f6;--red:#b3362a;
---gothic:"Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;
---mincho:"Hiragino Mincho ProN","BIZ UDPMincho","Yu Mincho","YuMincho","Noto Serif JP",serif}
+:root{
+ --page:#f5f7fa;--card:#fff;--raised:#eceff4;--ink:#111827;--sub:#4b5565;--mute:#6b7487;--line:rgba(17,24,39,.09);
+ --main:#1f5470;--main-d:#163f55;--main-soft:#e8f0f5;--hl:#fff0b3;--hl-line:#e7c24a;--flag:#dbe9f6;--deep:#0e1b26;
+ --sans:"IBM Plex Sans JP","Hiragino Sans","Yu Gothic UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+ --ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--gothic);font-weight:400;font-size:16px;line-height:1.9;word-break:auto-phrase;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1040px;margin:0 auto;padding:0 32px}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.85;word-break:auto-phrase;-webkit-font-smoothing:antialiased}
 a{color:inherit}.nw{display:inline-block}
-header{position:sticky;top:0;z-index:20;background:rgba(251,250,248,.96);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:24px;height:60px}
-.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}.logo img{height:24px}.logo span{font-size:14px;color:var(--sub)}
-.gnav{display:flex;gap:20px;font-size:14px}.gnav a{text-decoration:none;color:var(--sub)}.gnav a:hover{color:var(--ink)}
-.hbtn{display:inline-block;background:var(--main);color:#fff;font-size:14px;font-weight:600;text-decoration:none;padding:8px 16px;border-radius:6px;white-space:nowrap}
-.btn{display:inline-block;background:var(--main);color:#fff;font-weight:600;font-size:16px;text-decoration:none;padding:12px 24px;border-radius:8px;transition:background-color .15s cubic-bezier(.22,1,.36,1)}
-.btn:hover{background:var(--main2)}.btn:focus-visible,.hbtn:focus-visible{outline:2px solid var(--main);outline-offset:3px}
-.hero{padding:80px 0 72px;border-bottom:1px solid var(--line)}
-.eyebrow{font-size:14px;color:var(--sub);margin:0}
-.status{color:var(--red);font-weight:600;margin-left:12px}
-h1,h2{font-family:var(--mincho);font-weight:600;color:var(--ink);letter-spacing:.02em}
-h1{font-size:40px;line-height:1.5;margin:12px 0 24px}
-.lead{font-size:17px;color:var(--sub);margin:0 0 16px;max-width:38em}
-.hero .btn{margin-top:16px}
-.sec{padding:80px 0;border-bottom:1px solid var(--line)}
-h2{font-size:28px;line-height:1.55;margin:0 0 16px;display:flex;gap:16px;align-items:baseline}
-h2 .no{font-family:var(--gothic);font-size:15px;font-weight:600;color:var(--main);font-variant-numeric:tabular-nums;flex:none}
-.intro{font-size:16px;color:var(--sub);margin:0 0 32px;max-width:44em}
-.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;background:var(--paper);font-size:15px;border-top:2px solid var(--ink)}
-th,td{border-bottom:1px solid var(--line);padding:12px 16px;text-align:left;vertical-align:top}
-th{font-weight:600;color:var(--ink);background:var(--soft)}
-td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.note{font-size:14px;color:var(--mute);margin:16px 0 0}
-.feats{margin:0;border-top:2px solid var(--ink)}
-.feats div{display:grid;grid-template-columns:16em 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
-.feats dt{font-weight:600}.feats dd{margin:0;color:var(--sub);font-size:15px}
-.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:f;border-top:2px solid var(--ink)}
-.flow li{padding:20px 0 0;counter-increment:f}
-.flow li:before{content:counter(f);display:block;font-weight:600;color:var(--main);font-variant-numeric:tabular-nums;margin-bottom:4px}
-.flow h3{font-size:16px;font-weight:600;margin:0 0 8px}.flow p{margin:0;font-size:15px;color:var(--sub)}
-.faq{margin:0;border-top:2px solid var(--ink)}
-.faq dt{font-weight:600;padding-top:20px}.faq dd{margin:4px 0 0;padding-bottom:20px;border-bottom:1px solid var(--line);color:var(--sub);font-size:15px}
-.cta{padding:80px 0}.cta h2{display:block}.cta p{color:var(--sub);margin:0 0 24px}
-footer{padding:32px 0;font-size:13px;color:var(--mute)}
-@media(max-width:960px){.gnav{display:none}.flow{grid-template-columns:1fr 1fr}.feats div{grid-template-columns:1fr;gap:4px}}
-@media(max-width:760px){
- .wrap{padding:0 16px}header .wrap{height:52px}.logo img{height:20px}.logo span{font-size:13px}.hbtn{padding:6px 12px;font-size:13px}
- .hero{padding:40px 0 48px}h1{font-size:28px}.lead{font-size:15.5px}.btn{display:block;text-align:center}
- .sec{padding:56px 0}h2{font-size:21px;gap:12px}.intro{font-size:15px;margin-bottom:24px}
- .flow{grid-template-columns:1fr;gap:0}.flow li{padding:16px 0;border-bottom:1px solid var(--line)}
- table{font-size:13.5px}th,td{padding:10px 8px}.cta{padding:56px 0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+header{position:sticky;top:0;z-index:30;background:rgba(245,247,250,.92);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;font-weight:600;font-size:15px}
+.brand img{height:24px}.brand small{font-weight:400;color:var(--mute);font-size:12px;font-family:var(--mono);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:4px}
+nav.g{display:flex;gap:24px;font-size:14px}nav.g a{text-decoration:none;color:var(--sub);transition:color .15s var(--ease)}nav.g a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--main);color:#fff;font-weight:500;font-size:15px;text-decoration:none;padding:12px 20px;border-radius:8px;transition:background-color .15s var(--ease),transform .12s var(--ease)}
+.btn:hover{background:var(--main-d)}.btn:active{transform:scale(.98)}
+.btn.sm{font-size:14px;padding:8px 14px}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--main);outline-offset:3px}
+.link{font-size:15px;color:var(--main);text-decoration:none;font-weight:500}.link:hover{text-decoration:underline}
+.hero{padding:88px 0 96px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:center}
+.kicker{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sub);margin:0 0 16px}
+.tag{font-family:var(--mono);font-size:12px;color:#9a3412;background:#fff4ec;border:1px solid #f6d7c2;border-radius:4px;padding:1px 8px}
+h1{font-size:48px;line-height:1.36;font-weight:600;letter-spacing:.01em;margin:0 0 24px}
+.lead{font-size:17px;color:var(--sub);margin:0 0 14px;max-width:34em}
+.actions{display:flex;align-items:center;gap:24px;margin-top:28px;flex-wrap:wrap}
+.pv{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 48px -24px rgba(17,24,39,.22),0 2px 6px rgba(17,24,39,.04);overflow:hidden}
+.pv-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--sub)}
+.pv-bar b{font-weight:500;color:var(--ink)}.pv-bar .meta{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.dots{display:flex;gap:6px;margin-right:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--raised);display:block}
+.pv-body{display:grid;grid-template-columns:1fr 1fr}
+.pane{padding:18px 20px;font-size:14px;line-height:2}
+.pane+.pane{border-left:1px solid var(--line);background:#fcfdfe}
+.pane h4{margin:0 0 8px;font-size:12px;font-weight:500;color:var(--mute);font-family:var(--mono)}
+.pane p{margin:0}
+.r{background:var(--hl);box-shadow:inset 0 -2px 0 var(--hl-line);border-radius:3px;padding:0 2px}
+.o{background:#fde2dc;border-radius:3px;padding:0 2px;text-decoration:line-through;text-decoration-color:rgba(17,24,39,.35)}
+.f{background:var(--flag);border-radius:3px;padding:0 2px}
+.chip{font-family:var(--mono);font-size:11px;color:var(--main);background:var(--main-soft);border-radius:4px;padding:1px 6px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.pv-foot{display:flex;gap:16px;align-items:center;padding:12px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);background:var(--page)}
+.pv-foot .k{font-family:var(--mono);color:var(--ink)}
+.pv-foot .go{margin-left:auto;font-size:12px;color:#fff;background:var(--main);border-radius:6px;padding:4px 10px}
+.pv-cap{font-size:12px;color:var(--mute);margin:12px 4px 0}
+.sec{padding:104px 0;border-top:1px solid var(--line)}
+.sec.white{background:var(--card)}
+.eyebrow{font-size:14px;font-weight:500;color:var(--main);margin:0 0 8px}
+h2{font-size:34px;line-height:1.45;font-weight:600;letter-spacing:.01em;margin:0 0 16px}
+.intro{font-size:16px;color:var(--sub);margin:0 0 48px;max-width:42em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--page);border:1px solid var(--line);border-radius:14px;padding:24px}
+.step .n{font-family:var(--mono);font-size:13px;color:var(--main);margin-bottom:8px}
+.step h3{font-size:17px;font-weight:600;line-height:1.6;margin:0 0 12px}
+.step .ours{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;font-size:14.5px;color:var(--sub)}
+.step .ours b{display:block;font-size:12px;font-weight:500;color:var(--mute);font-family:var(--mono);margin-bottom:4px}
+.note{font-size:14px;color:var(--mute);margin:24px 0 0}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 32px}
+.feat svg{width:22px;height:22px;stroke:var(--main);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+.feat h3{font-size:17px;font-weight:600;margin:0 0 8px}
+.feat p{margin:0;font-size:15px;color:var(--sub)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:24px}
+.stat{background:var(--page);border:1px solid var(--line);border-radius:14px;padding:24px}
+.stat .v{font-family:var(--mono);font-size:44px;font-weight:500;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:20px;margin-left:2px}
+.stat.main .v{color:var(--main)}
+.stat .l{font-size:14px;color:var(--sub);margin-top:12px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:13px;font-weight:500;color:var(--mute);background:var(--page);white-space:nowrap}
+td.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);counter-reset:f}
+.flow li{counter-increment:f;padding:0 24px 0 0;position:relative}
+.flow li:before{content:counter(f);display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--page);border:1px solid var(--main);color:var(--main);font-family:var(--mono);font-size:14px;margin-bottom:16px;position:relative;z-index:1}
+.flow li:after{content:"";position:absolute;top:16px;left:32px;right:0;height:1px;background:rgba(31,84,112,.25)}
+.flow li:last-child:after{display:none}
+.flow h3{font-size:16px;font-weight:600;margin:0 0 8px}.flow p{margin:0;font-size:14.5px;color:var(--sub)}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:500;font-size:16px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"";position:absolute;right:8px;top:28px;width:9px;height:9px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg);transition:transform .2s var(--ease)}
+.faq details[open] summary:after{transform:rotate(-135deg);top:32px}
+.faq p{margin:0 0 20px;color:var(--sub);font-size:15px;max-width:48em}
+.cta{background:var(--deep);color:#e8edf2;padding:96px 0}
+.cta .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+.cta h2{color:#fff;margin:0 0 12px}.cta p{color:#aeb9c4;margin:0}
+.cta .btn{background:#fff;color:var(--deep)}.cta .btn:hover{background:#e8edf2}
+.cta .side{justify-self:end;text-align:right}
+.cta .side small{display:block;margin-top:12px;font-family:var(--mono);font-size:12px;color:#8696a5}
+footer{background:var(--deep);color:#8696a5;font-size:13px;padding:0 0 40px}
+footer .wrap{border-top:1px solid rgba(255,255,255,.08);padding-top:28px;display:flex;gap:24px;flex-wrap:wrap}
+footer a{color:#aeb9c4;text-decoration:none}footer a:hover{color:#fff}
+@media(max-width:1000px){
+ nav.g{display:none}
+ .hero .wrap{grid-template-columns:1fr;gap:40px}
+ .steps,.feats,.stats{grid-template-columns:1fr 1fr}
+ .flow{grid-template-columns:1fr 1fr;gap:32px 0}.flow li:nth-child(2):after{display:none}
+ .cta .wrap{grid-template-columns:1fr}.cta .side{justify-self:start;text-align:left}
+}
+@media(max-width:640px){
+ .wrap{padding:0 20px}header .wrap{height:56px;gap:12px}.brand{font-size:14px}.brand small{display:none}
+ .hero{padding:44px 0 56px}h1{font-size:31px;line-height:1.45}.lead{font-size:15.5px}
+ .actions{flex-direction:column;align-items:stretch;gap:16px}.actions .btn{justify-content:center}.actions .link{text-align:center}
+ .pv-body{grid-template-columns:1fr}.pane+.pane{border-left:0;border-top:1px solid var(--line)}
+ .pv-bar .meta{display:none}.pv-foot{flex-wrap:wrap;gap:8px 16px}.pv-foot .go{margin-left:0}
+ .sec{padding:64px 0}h2{font-size:24px}.intro{font-size:15px;margin-bottom:32px}
+ .steps,.feats,.stats{grid-template-columns:1fr}.feats{gap:28px}
+ .flow{grid-template-columns:1fr;gap:28px}.flow li:after{display:none}
+ .stat .v{font-size:38px}
+ table{font-size:14px}th,td{padding:12px}
+ .cta{padding:64px 0}
 }
 </style></head><body>
 <header><div class="wrap">
-<a class="logo" href="../"><img src="../img/logo.svg" alt="ファストカルテ"><span>カルテの文章の仮名加工</span></a>
-<nav class="gnav"><a href="#rule">国の手順</a><a href="#what">できること</a><a href="#accuracy">いまの正確さ</a><a href="#flow">共同検証</a><a href="#faq">質問</a></nav>
-<a class="hbtn" href="#contact">相談する</a>
+<a class="brand" href="../"><img src="../img/logo.svg" alt="ファストカルテ">カルテの文章の仮名加工<small>開発中</small></a>
+<nav class="g"><a href="#rule">国の手順</a><a href="#what">できること</a><a href="#accuracy">いまの正確さ</a><a href="#flow">共同検証</a><a href="#faq">質問</a></nav>
+<a class="btn sm" href="#contact">相談する</a>
 </div></header>
 
 <section class="hero"><div class="wrap">
-<p class="eyebrow">認定作成事業者・医療機関の方へ<span class="status">開発中</span></p>
+<div>
+<p class="kicker">認定作成事業者・医療機関の方へ<span class="tag">開発中</span></p>
 <h1>カルテの文章を、<span class="nw">外に出さずに</span><span class="nw">仮名加工。</span></h1>
 <p class="lead">経過記録・看護記録・紹介状などの文章から、氏名・住所の番地・電話番号・保険の番号などを見つけ、別の名前や伏せ字に置き換えます。自信のないものは、人の確認に回します。インターネットにつながない環境で動きます。</p>
 <p class="lead">内閣府が2026年4月に示した「仮名加工方法例」の手順に沿って作っています。いっしょに試していただける認定作成事業者・医療機関を募集しています。</p>
-<a class="btn" href="#contact">共同検証について相談する</a>
+<div class="actions"><a class="btn" href="#contact">共同検証について相談する</a><a class="link" href="#rule">国の手順との対応を見る</a></div>
+</div>
+<div>
+<div class="pv" role="img" aria-label="確認の画面の見本。加工前の経過記録と加工後の経過記録を並べ、置き換えた氏名と電話番号、目視に回した施設名に色を付けている">
+<div class="pv-bar"><span class="dots"><i></i><i></i><i></i></span><b>目視の確認</b>　経過記録<span class="meta">P-7F3A2C ／ 2026-11-28</span></div>
+<div class="pv-body">
+<div class="pane"><h4>加工前</h4><p>本日、<span class="o">山田 花子</span>様（82歳）、38.2℃の発熱。長女の<span class="o">恵子</span>さんより電話あり（<span class="o">090-1234-5678</span>）。かかりつけは<span class="f">みなと台内科</span>。CTRX 2g 開始。</p></div>
+<div class="pane"><h4>加工後</h4><p>本日、<span class="r">青井 晶</span>様（82歳）、38.2℃の発熱。長女の<span class="r">律子</span>さんより電話あり（<span class="r">〔電話番号〕</span>）。かかりつけは<span class="f">みなと台内科</span><span class="chip">目視へ</span>。CTRX 2g 開始。</p></div>
+</div>
+<div class="pv-foot"><span>置き換え <span class="k">3</span></span><span>目視へ <span class="k">1</span></span><span>同じ人は同じ別名</span><span class="go">確認して反映</span></div>
+</div>
+<p class="pv-cap">画面の見本です。氏名・電話番号・施設名はすべて架空のものです。</p>
+</div>
 </div></section>
 
-<section class="sec" id="rule"><div class="wrap">
-<h2><span class="no">1</span><span>国が示した手順に、<span class="nw">そのまま沿って</span></span></h2>
-<p class="intro">内閣府の事務連絡「次世代医療基盤法に基づく医療情報の仮名加工方法例について」（2026年4月16日）は、全部の文章を人が目で確かめなくても、次の3つを組み合わせれば仮名加工医療情報として使えると示しました。この道具は、その3つを1つずつ形にしています。</p>
-<div class="tw"><table>
-<tr><th style="width:42%">事務連絡の手順</th><th>この道具</th></tr>
-<tr><td>① AI が氏名・被保険者番号などを別の氏名等に置き換え、目視が要るものを選び出して、人が確かめる</td><td>置き換えと、目視が要る箇所の一覧。確認の画面で「氏名として置き換える／伏せ字にする／そのまま」を選び、結果を反映</td></tr>
-<tr><td>② 使い始める前に、テスト用の文章で正確さを確かめる。外部の専門家の評価を受ける</td><td>正解つきの文章で、見逃し・余計な置き換え・目視の件数を数えた記録を作成。目視が要らないと判断した文書の抜き取り確認も</td></tr>
-<tr><td>③ 個人が分かる情報が見つかったら利用を止め、連絡し、AI を直す</td><td>抜き取りで見つかった漏れを記録し、辞書と決まりを直してから加工し直す</td></tr>
-</table></div>
+<section class="sec white" id="rule"><div class="wrap">
+<p class="eyebrow">国の手順</p>
+<h2>内閣府の仮名加工方法例に、<span class="nw">1つずつ対応</span></h2>
+<p class="intro">事務連絡「次世代医療基盤法に基づく医療情報の仮名加工方法例について」（2026年4月16日）は、全部の文章を人が目で確かめなくても、次の3つを組み合わせれば仮名加工医療情報として使えると示しました。</p>
+<div class="steps">
+<div class="step"><div class="n">手順 ①</div><h3>AI が氏名・被保険者番号などを別の氏名等に置き換え、目視が要るものを選び出して、人が確かめる</h3><div class="ours"><b>この道具</b>置き換えと、目視が要る箇所の一覧。確認の画面で「氏名として置き換える／伏せ字にする／そのまま」を選び、結果を反映</div></div>
+<div class="step"><div class="n">手順 ②</div><h3>使い始める前に、テスト用の文章で正確さを確かめる。外部の専門家の評価を受ける</h3><div class="ours"><b>この道具</b>正解つきの文章で、見逃し・余計な置き換え・目視の件数を数えた記録を作成。目視が要らないと判断した文書の抜き取り確認も</div></div>
+<div class="step"><div class="n">手順 ③</div><h3>個人が分かる情報が見つかったら利用を止め、連絡し、AI を直す</h3><div class="ours"><b>この道具</b>抜き取りで見つかった漏れを記録し、辞書と決まりを直してから加工し直す</div></div>
+</div>
 <p class="note">住所は番地以下を削り、市区町村は残します。生年月日・受診日・病名・検査値は残します（次世代医療基盤法ガイドラインの加工の例に合わせています）。</p>
 </div></section>
 
-<section class="sec gray" id="what"><div class="wrap">
-<h2><span class="no">2</span><span>できること</span></h2>
-<dl class="feats">
-<div><dt>同じ人は、同じ別名に</dt><dd>同じ患者の文書の中では、本人も家族も、いつも同じ別の名前に置き換えます。「山田さん」と「山田花子様」も、そろった別名になります。</dd></div>
-<div><dt>元に戻す規則は、鍵がないと分からない</dt><dd>置き換え先は、施設が持つ鍵で決めます。鍵と対応表は施設の中で管理し、加工した文章だけを外に渡せます。</dd></div>
-<div><dt>病名や検査の名前は残す</dt><dd>「橋本病」「長谷川式」「ST上昇」のように、人名や職種の略号を含む医学の言葉は置き換えません。</dd></div>
-<div><dt>人が見る所だけを選ぶ</dt><dd>施設名・勤め先・珍しい職業・100歳以上の年齢など、文脈で判断が要るものを目視の一覧に載せます。</dd></div>
-<div><dt>外と通信しない</dt><dd>施設の中のコンピュータだけで動きます。文章を外の AI やクラウドに送りません。</dd></div>
-<div><dt>正確さを、数字で残す</dt><dd>正解つきの文章で、自動で伏せた割合・見逃し・余計な置き換え・目視の件数を記録にします。国への説明に使える形を目指しています。</dd></div>
-</dl>
+<section class="sec" id="what"><div class="wrap">
+<p class="eyebrow">できること</p>
+<h2>研究に使える形を残して、<span class="nw">人だけを隠す</span></h2>
+<p class="intro">名前や番号は置き換え、病名や検査の言葉はそのまま残します。人が見るのは、AI が迷った所だけです。</p>
+<div class="feats">
+<div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><h3>同じ人は、同じ別名に</h3><p>同じ患者の文書の中では、本人も家族も、いつも同じ別の名前に置き換えます。「山田さん」と「山田花子様」も、そろった別名になります。</p></div>
+<div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg><h3>元に戻す規則は、鍵がないと分からない</h3><p>置き換え先は、施設が持つ鍵で決めます。鍵と対応表は施設の中で管理し、加工した文章だけを外に渡せます。</p></div>
+<div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg><h3>病名や検査の名前は残す</h3><p>「橋本病」「長谷川式」「ST上昇」のように、人名や職種の略号を含む医学の言葉は置き換えません。</p></div>
+<div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><h3>人が見る所だけを選ぶ</h3><p>施設名・勤め先・珍しい職業・100歳以上の年齢など、文脈で判断が要るものを目視の一覧に載せます。</p></div>
+<div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h.01"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M5 12.86a10 10 0 0 1 5.17-2.69"/><path d="M19 12.86a10 10 0 0 0-2-1.43"/><path d="M2 8.82a15 15 0 0 1 4.18-2.65"/><path d="M22 8.82a15 15 0 0 0-11.29-3.76"/><path d="m2 2 20 20"/></svg><h3>外と通信しない</h3><p>施設の中のコンピュータだけで動きます。文章を外の AI やクラウドに送りません。</p></div>
+<div class="feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg><h3>正確さを、数字で残す</h3><p>正解つきの文章で、自動で伏せた割合・見逃し・余計な置き換え・目視の件数を記録にします。国への説明に使える形を目指しています。</p></div>
+</div>
 </div></section>
 
-<section class="sec" id="accuracy"><div class="wrap">
-<h2><span class="no">3</span><span>いまの正確さ（<span class="nw">架空のカルテ</span>）</span></h2>
-<p class="intro">本物のカルテでは、まだ測っていません。下は、開発のために作った架空のカルテで測った数字です（2026年11月29日）。作りながら直すのに使った試験の数字は甘くなるので、一度も直すのに使っていない試験の数字を載せています。</p>
+<section class="sec white" id="accuracy"><div class="wrap">
+<p class="eyebrow">いまの正確さ</p>
+<h2>架空のカルテで測った、<span class="nw">そのままの数字</span></h2>
+<p class="intro">本物のカルテでは、まだ測っていません。下は架空のカルテで測った数字です（2026年11月29日）。作りながら直すのに使った試験の数字は甘くなるので、道具のコードも今までの試験も見ていない別の AI が書いた試験を、一度だけ測った結果を載せています。</p>
+<div class="stats">
+<div class="stat main"><div class="v">90.1<small>%</small></div><div class="l">人の確認を含めて拾えた割合（伏せるべき131か所）</div></div>
+<div class="stat"><div class="v">83.2<small>%</small></div><div class="l">自動で伏せた割合</div></div>
+<div class="stat"><div class="v">95.7<small>%</small></div><div class="l">氏名だけで見た、人の確認を含めて拾えた割合（92か所）</div></div>
+</div>
 <div class="tw"><table>
-<tr><th>試験</th><th>伏せる<span class="nw">べき箇所</span></th><th>自動で<span class="nw">伏せた</span></th><th>見逃し</th><th>余計な<span class="nw">置き換え</span></th></tr>
-<tr><td>直すのに使っていない架空のカルテ（1回目）</td><td class="n">24</td><td class="n">83.3%</td><td class="n">4</td><td class="n">0</td></tr>
-<tr><td>直すのに使っていない架空のカルテ（2回目）</td><td class="n">20</td><td class="n">75.0%</td><td class="n">5</td><td class="n">1</td></tr>
-<tr><td>個人情報を含まない普通のカルテ10件</td><td class="n">0</td><td class="n">－</td><td class="n">－</td><td class="n">0</td></tr>
+<tr><th>試験</th><th>伏せるべき箇所</th><th>自動で伏せた</th><th>人の確認を含む</th><th>見逃し</th><th>余計な置き換え</th></tr>
+<tr><td>別の AI が書いた架空のカルテ その1（12文書）</td><td class="n">62</td><td class="n">88.7%</td><td class="n">91.9%</td><td class="n">5</td><td class="n">1</td></tr>
+<tr><td>別の AI が書いた架空のカルテ その2（12文書）</td><td class="n">69</td><td class="n">78.3%</td><td class="n">88.4%</td><td class="n">8</td><td class="n">1</td></tr>
 </table></div>
-<p class="note">まだ、そのまま運用に使える正確さではありません。見逃しの例：役職と並んだ名字（「院長 有馬」「三宅ケースワーカー」）、括弧の中に並んだ家族の名前。共同検証で本物の書き方に合わせて直していきます。</p>
+<p class="note">見逃しが多かったのは、LINE の ID などのログイン情報と番地です。まだ、そのまま運用に使える正確さではありません。共同検証で、本物の書き方に合わせて直していきます。</p>
 </div></section>
 
-<section class="sec gray" id="flow"><div class="wrap">
-<h2><span class="no">4</span><span>共同検証の進め方</span></h2>
+<section class="sec" id="flow"><div class="wrap">
+<p class="eyebrow">共同検証</p>
+<h2>患者さんのデータは、<span class="nw">施設の外に出しません</span></h2>
 <p class="intro">鈴木医工は、患者さんのデータを見ません。道具を施設の中で動かしていただき、共有していただくのは正確さの数字だけです。</p>
 <ol class="flow">
 <li><h3>架空のカルテで確認</h3><p>施設の環境で動くことを、架空のカルテで確かめます。</p></li>
-<li><h3>本物の文章で測る</h3><p>施設の中で、本物の文章の一部に正解を付けて正確さを測ります。数字だけを共有していただきます。</p></li>
-<li><h3>書き方に合わせて直す</h3><p>見逃しの種類（数字と種類だけ）をもとに、辞書と決まりを直します。</p></li>
+<li><h3>本物の文章で測る</h3><p>施設の中で、本物の文章の一部に正解を付けて正確さを測ります。正解を付ける画面もお渡しします。</p></li>
+<li><h3>書き方に合わせて直す</h3><p>見逃しの種類（数字と種類だけ）をもとに辞書と決まりを直し、施設の中で AI を学び直します。</p></li>
 <li><h3>専門家の評価・運用</h3><p>プライバシー・医療の外部専門家の評価を受け、運用の手順を決めます。</p></li>
 </ol>
 </div></section>
 
-<section class="sec" id="faq"><div class="wrap">
-<h2><span class="no">5</span><span>よくある質問</span></h2>
-<dl class="faq">
-<dt>鈴木医工は、次世代医療基盤法の認定を受けていますか？</dt>
-<dd>受けていません。この道具はソフトウェアとして提供し、鈴木医工が医療情報を受け取ったり加工を代わりに行ったりすることはありません。</dd>
-<dt>どんな環境で動きますか？</dt>
-<dd>Python が動くコンピュータで、インターネットにつながずに動きます。人名の大きな辞書（SudachiPy・SudachiDict。どちらも Apache-2.0 で、商用で使えます）を足すと、見逃しが減ります。</dd>
-<dt>画像やレセプトにも使えますか？</dt>
-<dd>いまは文章だけです。番号や氏名のような決まった欄は、文章より確実に扱えるので、別に相談させてください。</dd>
-<dt>費用は？</dt>
-<dd>共同検証の内容に合わせてご相談します。</dd>
-</dl>
+<section class="sec white" id="faq"><div class="wrap">
+<p class="eyebrow">よくある質問</p>
+<h2>よくある質問</h2>
+<div class="faq">
+<details><summary>鈴木医工は、次世代医療基盤法の認定を受けていますか？</summary><p>受けていません。この道具はソフトウェアとして提供し、鈴木医工が医療情報を受け取ったり加工を代わりに行ったりすることはありません。</p></details>
+<details><summary>どんな環境で動きますか？</summary><p>Python が動くコンピュータで、インターネットにつながずに動きます。人名の大きな辞書（SudachiDict 由来、Apache-2.0）を同梱し、文章の区切りの部品（SudachiPy、Apache-2.0）を足すと見逃しがさらに減ります。</p></details>
+<details><summary>画像やレセプトにも使えますか？</summary><p>いまは文章だけです。番号や氏名のような決まった欄は、文章より確実に扱えるので、別に相談させてください。</p></details>
+<details><summary>費用は？</summary><p>共同検証の内容に合わせてご相談します。</p></details>
+</div>
 </div></section>
 
 <section class="cta" id="contact"><div class="wrap">
-<h2>共同検証について、<span class="nw">相談する</span></h2>
-<p>認定作成事業者、医療機関の医療情報部門、研究で文章のデータを扱う方からのご相談をお待ちしています。</p>
-<a class="btn" href="mailto:info@suzuki-medical-engineering.work?subject=%E4%BB%AE%E5%90%8D%E5%8A%A0%E5%B7%A5%E3%81%AE%E5%85%B1%E5%90%8C%E6%A4%9C%E8%A8%BC%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">メールで相談する</a>
+<div><h2>共同検証について、<span class="nw">相談する</span></h2>
+<p>認定作成事業者、医療機関の医療情報部門、研究で文章のデータを扱う方からのご相談をお待ちしています。</p></div>
+<div class="side"><a class="btn" href="mailto:info@suzuki-medical-engineering.work?subject=%E4%BB%AE%E5%90%8D%E5%8A%A0%E5%B7%A5%E3%81%AE%E5%85%B1%E5%90%8C%E6%A4%9C%E8%A8%BC%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">メールで相談する</a><small>info@suzuki-medical-engineering.work</small></div>
 </div></section>
-
-<footer><div class="wrap">合同会社鈴木医工（Suzuki Medical Engineering LLC）　© 2026 ファストカルテ　<a href="../privacy.html" style="color:inherit">個人情報の取扱い</a></div></footer>
+<footer><div class="wrap"><span>合同会社鈴木医工（Suzuki Medical Engineering LLC）　© 2026 ファストカルテ</span><a href="../privacy.html">個人情報の取扱い</a></div></footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b91a3af1df7548acadb3aa3fe1265307"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
