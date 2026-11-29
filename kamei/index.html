@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>カルテの文章を、外に出さずに仮名加工｜次世代医療基盤法の仮名加工方法例に沿った道具（開発中）</title>
+<meta name="description" content="経過記録・看護記録・紹介状などカルテの文章から、氏名・住所の番地・電話番号・保険の番号を見つけて別の名前や伏せ字に置き換え、自信のないものは人の確認に回す道具。インターネットにつながない環境で動きます。内閣府が2026年4月に示した仮名加工方法例の手順に沿って開発中で、共同で試していただける認定作成事業者・医療機関を募集しています。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://fastkarte.com/kamei/">
+<link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:url" content="https://fastkarte.com/kamei/"><meta property="og:title" content="カルテの文章を、外に出さずに仮名加工（開発中）"><meta property="og:description" content="氏名・番地・電話・保険の番号を置き換え、自信のないものは人の確認へ。インターネットにつながない環境で動く、カルテの文章の仮名加工の道具。共同検証の相手を募集しています。"><meta property="og:site_name" content="ファストカルテ"><meta property="og:locale" content="ja_JP">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--gray:#f3f5f6;--ink:#17242b;--sub:#5d6a71;--line:#dfe4e7;--main:#1f5470;--main2:#163f55;--soft:#e8f0f4;--red:#c0392b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif;line-height:1.85;word-break:auto-phrase}
+.wrap{max-width:1140px;margin:0 auto;padding:0 40px}
+a{color:inherit}.nw{display:inline-block}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+header .wrap{display:flex;align-items:center;gap:22px;height:68px}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}.logo img{height:28px}.logo span{font-size:12px;font-weight:700;color:var(--main);background:var(--soft);padding:2px 10px;border-radius:99px;white-space:nowrap}
+.gnav{display:flex;gap:20px;font-size:14px;font-weight:700}.gnav a{text-decoration:none;color:var(--main2)}
+.hbtn{display:inline-block;background:var(--main);color:#fff;font-weight:700;font-size:14px;text-decoration:none;padding:10px 18px;border-radius:99px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-width:280px;padding:18px 28px;border-radius:99px;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 10px 24px -12px rgba(23,36,43,.45);background:var(--main);color:#fff}
+.pill .ar{font-size:18px;line-height:1}
+.hero{background:var(--gray);padding:72px 0 80px}
+.eyebrow{font-size:14px;font-weight:700;color:var(--main)}
+.status{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--red);padding:2px 12px;border-radius:99px;margin-left:8px;vertical-align:middle}
+h1{font-size:48px;font-weight:900;line-height:1.4;letter-spacing:.02em;margin:10px 0 18px;color:var(--main2)}
+.lead{font-size:16.5px;color:#33434b;margin:0 0 26px;max-width:44em}
+.sec{padding:88px 0}.sec.gray{background:var(--gray)}
+.label{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:700;letter-spacing:.12em;color:#8a969c;margin:0 0 6px}.label:after{content:"";height:1px;width:120px;background:#c9d1d5}
+h2{font-size:32px;font-weight:900;line-height:1.5;margin:0 0 14px;color:var(--main2)}
+.intro{font-size:16px;color:#33434b;margin:0 0 34px;max-width:46em}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.point{background:#fff;border-radius:16px;padding:28px 26px;box-shadow:0 14px 34px -22px rgba(23,36,43,.35)}
+.point .no{font-size:13px;font-weight:900;color:var(--main);letter-spacing:.1em}
+.point h3{font-size:20px;font-weight:900;line-height:1.5;margin:6px 0 10px;color:var(--main2)}
+.point p{margin:0;font-size:14.5px;color:#33434b}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--main2);font-weight:700}
+td.n{text-align:right;white-space:nowrap;font-weight:700}
+.note{font-size:13.5px;color:var(--sub);margin:14px 0 0}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:f}
+.flow li{background:#fff;border-radius:14px;padding:22px 20px;box-shadow:0 14px 34px -22px rgba(23,36,43,.35);counter-increment:f}
+.flow li:before{content:counter(f);display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--main);color:#fff;font-weight:900;align-items:center;justify-content:center;margin-bottom:8px}
+.flow h3{font-size:17px;margin:0 0 6px;color:var(--main2)}.flow p{margin:0;font-size:14px;color:#33434b}
+.faq dt{font-weight:900;color:var(--main2);margin-top:22px;font-size:16.5px}.faq dd{margin:6px 0 0;font-size:15px;color:#33434b}
+.cta{background:var(--main2);color:#fff;text-align:center;padding:72px 0}.cta h2{color:#fff}.cta p{color:#dbe6ec}
+.cta .pill{background:#fff;color:var(--main2)}
+footer{padding:28px 0;font-size:12.5px;color:var(--sub);border-top:1px solid var(--line)}
+@media(max-width:960px){.gnav{display:none}.points{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+ .wrap{padding:0 16px}header .wrap{height:56px}.logo img{height:22px}.logo span{font-size:11px;padding:1px 8px}.hbtn{padding:8px 14px;font-size:13px}
+ .hero{padding:34px 0 44px}h1{font-size:30px}.lead{font-size:15px}.pill{min-width:0;width:100%;padding:16px 22px;font-size:15.5px}
+ .sec{padding:56px 0}h2{font-size:23px}.intro{font-size:14.5px;margin-bottom:24px}.label:after{width:60px}
+ .point{padding:22px 20px}.point h3{font-size:18px}.flow{grid-template-columns:1fr}
+ table{font-size:13.5px}th,td{padding:10px 8px}td.n{font-size:14px}
+}
+</style></head><body>
+<header><div class="wrap">
+<a class="logo" href="../"><img src="../img/logo.svg" alt="ファストカルテ"><span>仮名加工（開発中）</span></a>
+<nav class="gnav"><a href="#rule">国の手順</a><a href="#what">できること</a><a href="#accuracy">いまの正確さ</a><a href="#flow">共同検証</a><a href="#faq">質問</a></nav>
+<a class="hbtn" href="#contact">相談する</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+<div class="eyebrow">認定作成事業者・医療機関の方へ<span class="status">開発中</span></div>
+<h1>カルテの文章を、<span class="nw">外に出さずに</span><span class="nw">仮名加工。</span></h1>
+<p class="lead">経過記録・看護記録・紹介状などの文章から、氏名・住所の番地・電話番号・保険の番号などを見つけ、別の名前や伏せ字に置き換えます。自信のないものは、人の確認に回します。インターネットにつながない環境で動きます。</p>
+<p class="lead">内閣府が2026年4月に示した「仮名加工方法例」の手順に沿って作っています。いっしょに試していただける認定作成事業者・医療機関を募集しています。</p>
+<a class="pill" href="#contact">共同検証について相談する<span class="ar">→</span></a>
+</div></section>
+
+<section class="sec" id="rule"><div class="wrap">
+<div class="label">RULE</div>
+<h2>国が示した手順に、<span class="nw">そのまま沿って</span></h2>
+<p class="intro">内閣府の事務連絡「次世代医療基盤法に基づく医療情報の仮名加工方法例について」（2026年4月16日）は、全部の文章を人が目で確かめなくても、次の3つを組み合わせれば仮名加工医療情報として使えると示しました。この道具は、その3つを1つずつ形にしています。</p>
+<div class="tw"><table>
+<tr><th style="width:42%">事務連絡の手順</th><th>この道具</th></tr>
+<tr><td>① AI が氏名・被保険者番号などを別の氏名等に置き換え、目視が要るものを選び出して、人が確かめる</td><td>置き換えと、目視が要る箇所の一覧。確認の画面で「氏名として置き換える／伏せ字にする／そのまま」を選び、結果を反映</td></tr>
+<tr><td>② 使い始める前に、テスト用の文章で正確さを確かめる。外部の専門家の評価を受ける</td><td>正解つきの文章で、見逃し・余計な置き換え・目視の件数を数えた記録を作成。目視が要らないと判断した文書の抜き取り確認も</td></tr>
+<tr><td>③ 個人が分かる情報が見つかったら利用を止め、連絡し、AI を直す</td><td>抜き取りで見つかった漏れを記録し、辞書と決まりを直してから加工し直す</td></tr>
+</table></div>
+<p class="note">住所は番地以下を削り、市区町村は残します。生年月日・受診日・病名・検査値は残します（次世代医療基盤法ガイドラインの加工の例に合わせています）。</p>
+</div></section>
+
+<section class="sec gray" id="what"><div class="wrap">
+<div class="label">FEATURES</div>
+<h2>できること</h2>
+<div class="points">
+<div class="point"><div class="no">01</div><h3>同じ人は、同じ別名に</h3><p>同じ患者の文書の中では、本人も家族も、いつも同じ別の名前に置き換えます。「山田さん」と「山田花子様」も、そろった別名になります。</p></div>
+<div class="point"><div class="no">02</div><h3>元に戻す規則は、鍵がないと分からない</h3><p>置き換え先は、施設が持つ鍵で決めます。鍵と対応表は施設の中で管理し、加工した文章だけを外に渡せます。</p></div>
+<div class="point"><div class="no">03</div><h3>病名や検査の名前は残す</h3><p>「橋本病」「長谷川式」「ST上昇」のように、人名や職種の略号を含む医学の言葉は置き換えません。</p></div>
+<div class="point"><div class="no">04</div><h3>人が見る所だけを選ぶ</h3><p>施設名・勤め先・珍しい職業・100歳以上の年齢など、文脈で判断が要るものを目視の一覧に載せます。</p></div>
+<div class="point"><div class="no">05</div><h3>外と通信しない</h3><p>施設の中のコンピュータだけで動きます。文章を外の AI やクラウドに送りません。</p></div>
+<div class="point"><div class="no">06</div><h3>正確さを、数字で残す</h3><p>正解つきの文章で、自動で伏せた割合・見逃し・余計な置き換え・目視の件数を記録にします。国への説明に使える形を目指しています。</p></div>
+</div>
+</div></section>
+
+<section class="sec" id="accuracy"><div class="wrap">
+<div class="label">ACCURACY</div>
+<h2>いまの正確さ（<span class="nw">架空のカルテ</span>）</h2>
+<p class="intro">本物のカルテでは、まだ測っていません。下は、開発のために作った架空のカルテで測った数字です（2026年11月29日）。作りながら直すのに使った試験の数字は甘くなるので、一度も直すのに使っていない試験の数字を載せています。</p>
+<div class="tw"><table>
+<tr><th>試験</th><th>伏せる<span class="nw">べき箇所</span></th><th>自動で<span class="nw">伏せた</span></th><th>見逃し</th><th>余計な<span class="nw">置き換え</span></th></tr>
+<tr><td>直すのに使っていない架空のカルテ（1回目）</td><td class="n">24</td><td class="n">83.3%</td><td class="n">4</td><td class="n">0</td></tr>
+<tr><td>直すのに使っていない架空のカルテ（2回目）</td><td class="n">20</td><td class="n">75.0%</td><td class="n">5</td><td class="n">1</td></tr>
+<tr><td>個人情報を含まない普通のカルテ10件</td><td class="n">0</td><td class="n">－</td><td class="n">－</td><td class="n">0</td></tr>
+</table></div>
+<p class="note">まだ、そのまま運用に使える正確さではありません。見逃しの例：役職と並んだ名字（「院長 有馬」「三宅ケースワーカー」）、括弧の中に並んだ家族の名前。共同検証で本物の書き方に合わせて直していきます。</p>
+</div></section>
+
+<section class="sec gray" id="flow"><div class="wrap">
+<div class="label">TRIAL</div>
+<h2>共同検証の進め方</h2>
+<p class="intro">鈴木医工は、患者さんのデータを見ません。道具を施設の中で動かしていただき、共有していただくのは正確さの数字だけです。</p>
+<ol class="flow">
+<li><h3>架空のカルテで確認</h3><p>施設の環境で動くことを、架空のカルテで確かめます。</p></li>
+<li><h3>本物の文章で測る</h3><p>施設の中で、本物の文章の一部に正解を付けて正確さを測ります。数字だけを共有していただきます。</p></li>
+<li><h3>書き方に合わせて直す</h3><p>見逃しの種類（数字と種類だけ）をもとに、辞書と決まりを直します。</p></li>
+<li><h3>専門家の評価・運用</h3><p>プライバシー・医療の外部専門家の評価を受け、運用の手順を決めます。</p></li>
+</ol>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+<div class="label">FAQ</div>
+<h2>よくある質問</h2>
+<dl class="faq">
+<dt>鈴木医工は、次世代医療基盤法の認定を受けていますか？</dt>
+<dd>受けていません。この道具はソフトウェアとして提供し、鈴木医工が医療情報を受け取ったり加工を代わりに行ったりすることはありません。</dd>
+<dt>どんな環境で動きますか？</dt>
+<dd>Python が動くコンピュータで、インターネットにつながずに動きます。人名の大きな辞書（SudachiPy・SudachiDict。どちらも Apache-2.0 で、商用で使えます）を足すと、見逃しが減ります。</dd>
+<dt>画像やレセプトにも使えますか？</dt>
+<dd>いまは文章だけです。番号や氏名のような決まった欄は、文章より確実に扱えるので、別に相談させてください。</dd>
+<dt>費用は？</dt>
+<dd>共同検証の内容に合わせてご相談します。</dd>
+</dl>
+</div></section>
+
+<section class="cta" id="contact"><div class="wrap">
+<h2>共同検証について、<span class="nw">相談する</span></h2>
+<p>認定作成事業者、医療機関の医療情報部門、研究で文章のデータを扱う方からのご相談をお待ちしています。</p>
+<a class="pill" href="mailto:info@suzuki-medical-engineering.work?subject=%E4%BB%AE%E5%90%8D%E5%8A%A0%E5%B7%A5%E3%81%AE%E5%85%B1%E5%90%8C%E6%A4%9C%E8%A8%BC%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">メールで相談する<span class="ar">→</span></a>
+</div></section>
+
+<footer><div class="wrap">合同会社鈴木医工（Suzuki Medical Engineering LLC）　© 2026 ファストカルテ　<a href="../privacy.html" style="color:inherit">個人情報の取扱い</a></div></footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b91a3af1df7548acadb3aa3fe1265307"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
