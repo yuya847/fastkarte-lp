@@ -27,7 +27,8 @@ header .wrap{display:flex;align-items:center;gap:22px;height:68px}
 .hero{background:var(--gray);padding:64px 0 72px;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}
 .eyebrow{font-size:14px;font-weight:700;color:var(--main)}
-h1{font-size:50px;font-weight:900;line-height:1.38;letter-spacing:.02em;margin:10px 0 18px;color:var(--main2)}
+h1 .eyebrow{display:block;line-height:1.85;letter-spacing:normal;margin-bottom:10px}
+h1{font-size:50px;font-weight:900;line-height:1.38;letter-spacing:.02em;margin:0 0 18px;color:var(--main2)}
 h1 em{font-style:normal;color:var(--red)}
 .lead{font-size:16px;color:#33434b;margin:0 0 22px}
 .offer{display:inline-grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:baseline;background:#fff;border:2px solid var(--red);border-radius:14px;padding:14px 20px;margin-bottom:24px}
@@ -161,8 +162,7 @@ footer{padding:28px 0;color:var(--sub);font-size:13px;border-top:1px solid var(-
 
 <section class="hero"><div class="wrap">
  <div>
-  <div class="eyebrow">ORCAをお使いの無床診療所へ</div>
-  <h1>ORCAはそのまま。<br><span class="nw">電子カルテは</span><span class="nw"><em>月9,800円</em>から。</span></h1>
+  <h1><span class="eyebrow">ORCAをお使いの無床診療所へ</span>ORCAはそのまま。<br><span class="nw">電子カルテは</span><span class="nw"><em>月9,800円</em>から。</span></h1>
   <p class="lead">電子カルテとレセコン（医事会計）を1つにした「一体型」を作っています。先行導入は、いまお使いのORCAとつなぐ「ORCA連携型」から。ORCAを使い続けたい院は、<span class="nw">連携型のままで使えます。</span></p>
   <dl class="offer">
    <dd class="lim">2027年3月末までのお申し込み（税抜）</dd>
